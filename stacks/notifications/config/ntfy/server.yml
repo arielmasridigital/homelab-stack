@@ -1,0 +1,37 @@
+# ntfy Server Configuration
+# https://docs.ntfy.sh/config/
+
+base-url: "https://ntfy.${DOMAIN}"
+listen-http: ":80"
+behind-proxy: true
+
+# ── Access Control ─────────────────────────────────────────────
+auth-default-access: deny-all
+auth-file: "/var/lib/ntfy/user.db"
+
+# ── Cache ──────────────────────────────────────────────────────
+cache-file: "/var/cache/ntfy/cache.db"
+cache-duration: "12h"
+
+# ── Rate Limiting ──────────────────────────────────────────────
+global-topic-limit: 200
+visitor-request-limit-burst: 60
+visitor-request-limit-replenish: "10s"
+visitor-message-daily-limit: 1000
+
+# ── Attachment Support ─────────────────────────────────────────
+attachment-cache-dir: "/var/cache/ntfy/attachments"
+attachment-total-size-limit: "5G"
+attachment-file-size-limit: "15M"
+attachment-expiry-duration: "3h"
+
+# ── SMTP (optional) ────────────────────────────────────────────
+# smtp-sender-addr: "smtp.example.com:587"
+# smtp-sender-user: "noreply@example.com"
+# smtp-sender-pass: "secret"
+# smtp-sender-from: "noreply@example.com"
+
+# ── Web UI ─────────────────────────────────────────────────────
+enable-login: true
+enable-signup: false
+enable-reservations: true
